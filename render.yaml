@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: cs08-cloud-bucket-review
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir scanner app:app

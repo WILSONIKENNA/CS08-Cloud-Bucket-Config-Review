@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CS-08 Cloud Bucket Config Review</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: bold;
+        }
+
+        .checks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .check {
+            border: 1px solid #e5e7eb;
+            padding: 18px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .check:hover {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .check h3 {
+            margin-top: 0;
+        }
+
+        .result {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .pass {
+            color: #166534;
+        }
+
+        .high {
+            color: #b91c1c;
+        }
+
+        .medium {
+            color: #b45309;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            background: #111827;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #374151;
+        }
+
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        #loading {
+            display: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #results {
+            display: none;
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+            background: #f9fafb;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .risk-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .risk-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .finding {
+            border-left: 5px solid #9ca3af;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f9fafb;
+        }
+
+        .finding.HIGH {
+            border-left-color: #dc2626;
+        }
+
+        .finding.MEDIUM {
+            border-left-color: #f59e0b;
+        }
+
+        .finding.PASS {
+            border-left-color: #16a34a;
+        }
+
+        .error {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CS-08 Cloud Bucket Config Review</h1>
+    <p>Beginner–Intermediate Cybersecurity Capstone</p>
+</header>
+
+<div class="container">
+
+    <!-- INTRODUCTION -->
+    <div class="card">
+        <h2>Cloud Bucket Security Assessment</h2>
+
+        <p>
+            This tool reviews cloud bucket security configurations
+            and identifies potentially risky settings.
+        </p>
+
+        <span class="status">Assessment Ready</span>
+    </div>
+
+
+    <!-- CONFIGURATION -->
+    <div class="card">
+
+        <h2>Bucket Configuration</h2>
+
+        <p>
+            Enter the configuration you want to assess.
+            This is a controlled test environment.
+        </p>
+
+        <div class="form-grid">
+
+            <div>
+                <label for="public_access">Public Access</label>
+
+                <select id="public_access">
+                    <option value="false">Blocked</option>
+                    <option value="true">Allowed</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="encryption">Encryption</label>
+
+                <select id="encryption">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="versioning">Versioning</label>
+
+                <select id="versioning">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="logging">Access Logging</label>
+
+                <select id="logging">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="access_control">Access Control</label>
+
+                <select id="access_control">
+                    <option value="strong">Strong</option>
+                    <option value="weak">Weak</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <button id="scanButton" onclick="runAssessment()">
+            🔍 Run Security Assessment
+        </button>
+
+        <div id="loading">
+            ⏳ Running security assessment...
+        </div>
+
+        <div id="error" class="error"></div>
+
+    </div>
+
+
+    <!-- RESULTS -->
+
+    <div class="card" id="results">
+
+        <h2>Assessment Results</h2>
+
+        <div class="score-box">
+
+            <div>Security Score</div>
+
+            <div class="score" id="score">
+                --
+            </div>
+
+            <div id="risk" class="risk">
+                --
+            </div>
+
+        </div>
+
+
+        <h2>Security Checks</h2>
+
+        <div class="checks">
+
+            <div class="check">
+                <h3>🔐 Access Control</h3>
+                <p>Review bucket permissions and access policies.</p>
+
+                <div id="accessControlResult" class="result">
+                    Not assessed
+                </div>
+            </div>
+
+
+            <div class="check">
+                <h3>🌐 Public Access</h3>
+                <p>Check whether bucket resources are publicly accessible.</p>
+
+                <div id="publicAccessResult" class="result">
+                    Not assessed
+                </div>
+            </div>
+
+
+            <div class="check">
+                <h3>🔒 Encryption</h3>
+                <p>Verify that stored objects have appropriate encryption.</p>
+
+                <div id="encryptionResult" class="result">
+                    Not assessed
+                </div>
+            </div>
+
+
+            <div class="check">
+                <h3>📦 Versioning</h3>
+                <p>Check whether object versioning is enabled.</p>
+
+                <div id="versioningResult" class="result">
+                    Not assessed
+                </div>
+            </div>
+
+
+            <div class="check">
+                <h3>📝 Logging</h3>
+                <p>Review whether access activity can be audited.</p>
+
+                <div id="loggingResult" class="result">
+                    Not assessed
+                </div>
+            </div>
+
+
+            <div class="check">
+                <h3>⚠️ Misconfiguration</h3>
+                <p>Identify security weaknesses and recommend remediation.</p>
+
+                <div id="misconfigurationResult" class="result">
+                    Not assessed
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINDINGS -->
+
+    <div class="card" id="findingsCard" style="display:none;">
+
+        <h2>Security Findings & Recommendations</h2>
+
+        <div id="findings"></div>
+
+    </div>
+
+
+    <!-- OBJECTIVE -->
+
+    <div class="card">
+
+        <h2>Assessment Objective</h2>
+
+        <p>
+            The objective of this project is to identify common cloud
+            storage misconfigurations and demonstrate appropriate
+            security remediation using a controlled test environment.
+        </p>
+
+    </div>
+
+</div>
+
+
+<footer>
+    CS-08 Cloud Bucket Config Review | Cybersecurity NextGen Cohort
+</footer>
+
+
+<script>
+
+async function runAssessment() {
+
+    const button = document.getElementById("scanButton");
+    const loading = document.getElementById("loading");
+    const errorBox = document.getElementById("error");
+    const results = document.getElementById("results");
+    const findingsCard = document.getElementById("findingsCard");
+
+    errorBox.style.display = "none";
+    results.style.display = "none";
+    findingsCard.style.display = "none";
+
+    button.disabled = true;
+    loading.style.display = "block";
+
+    const config = {
+
+        public_access:
+            document.getElementById("public_access").value === "true",
+
+        encryption:
+            document.getElementById("encryption").value === "true",
+
+        versioning:
+            document.getElementById("versioning").value === "true",
+
+        logging:
+            document.getElementById("logging").value === "true",
+
+        access_control:
+            document.getElementById("access_control").value
+
+    };
+
+
+    try {
+
+        const response = await fetch("/scan", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(config)
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Assessment failed."
+            );
+        }
+
+
+        displayResults(data);
+
+
+    } catch (error) {
+
+        errorBox.textContent =
+            "Error: " + error.message;
+
+        errorBox.style.display = "block";
+
+    }
+
+
+    finally {
+
+        button.disabled = false;
+        loading.style.display = "none";
+
+    }
+
+}
+
+
+function displayResults(data) {
+
+    const results = document.getElementById("results");
+
+    results.style.display = "block";
+
+
+    // SCORE
+
+    document.getElementById("score").textContent =
+        data.score + "/100";
+
+
+    // RISK
+
+    const riskElement =
+        document.getElementById("risk");
+
+    riskElement.textContent =
+        data.risk;
+
+    riskElement.className =
+        "risk risk-" + data.risk.toLowerCase();
+
+
+    // Default values
+
+    setResult(
+        "accessControlResult",
+        "Not assessed"
+    );
+
+    setResult(
+        "publicAccessResult",
+        "Not assessed"
+    );
+
+    setResult(
+        "encryptionResult",
+        "Not assessed"
+    );
+
+    setResult(
+        "versioningResult",
+        "Not assessed"
+    );
+
+    setResult(
+        "loggingResult",
+        "Not assessed"
+    );
+
+    setResult(
+        "misconfigurationResult",
+        "Not assessed"
+    );
+
+
+    // Process findings
+
+    const findingsContainer =
+        document.getElementById("findings");
+
+    findingsContainer.innerHTML = "";
+
+
+    if (data.findings && data.findings.length > 0) {
+
+        document.getElementById(
+            "findingsCard"
+        ).style.display = "block";
+
+
+        data.findings.forEach(finding => {
+
+            const category =
+                finding.category;
+
+            const severity =
+                finding.severity;
+
+
+            // Update individual cards
+
+            if (category === "Access Control") {
+
+                setResult(
+                    "accessControlResult",
+                    severity
+                );
+
+            }
+
+            if (category === "Public Access") {
+
+                setResult(
+                    "publicAccessResult",
+                    severity
+                );
+
+            }
+
+            if (category === "Encryption") {
+
+                setResult(
+                    "encryptionResult",
+                    severity
+                );
+
+            }
+
+            if (category === "Versioning") {
+
+                setResult(
+                    "versioningResult",
+                    severity
+                );
+
+            }
+
+            if (category === "Logging") {
+
+                setResult(
+                    "loggingResult",
+                    severity
+                );
+
+            }
+            // Misconfiguration status
+const hasMisconfiguration = data.findings.some(
+    finding => finding.severity === "HIGH" ||
+               finding.severity === "MEDIUM"
+);
+
+setResult(
+    "misconfigurationResult",
+    hasMisconfiguration ? "Issues Found" : "PASS"
+);
+
+
+            // Finding box
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "finding " + severity;
+
+
+            div.innerHTML = `
+
+                <strong>${category}</strong>
+
+                <p>
+                    <strong>Severity:</strong>
+                    ${severity}
+                </p>
+
+                <p>
+                    <strong>Issue:</strong>
+                    ${finding.issue}
+                </p>
+
+                <p>
+                    <strong>Recommendation:</strong>
+                    ${finding.recommendation}
+                </p>
+
+            `;
+
+
+            findingsContainer.appendChild(div);
+
+        });
+
+    }
+
+}
+
+
+function setResult(elementId, text) {
+
+    const element =
+        document.getElementById(elementId);
+
+    element.textContent = text;
+
+    element.className = "result";
+
+
+    if (text === "PASS") {
+
+        element.classList.add("pass");
+
+    }
+
+    else if (text === "HIGH") {
+
+        element.classList.add("high");
+
+    }
+
+    else if (text === "MEDIUM") {
+
+        element.classList.add("medium");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
